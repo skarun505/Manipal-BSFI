@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>All Programs | Manipal Academy of BFSI</title>
+  <meta name="description" content="Browse all current and upcoming banking programs offered by Manipal Academy of BFSI. Filter by bank, search by role, and apply directly." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- ═══════════════ NAVBAR ═══════════════ -->
+<header class="navbar">
+  <div class="container navbar__inner">
+    <a href="index.html" class="navbar__logo">
+      <img src="https://manipalbfsi.com/wp-content/uploads/2024/09/cropped-MAB_UNEXT-header.png" alt="Manipal Academy of BFSI" class="navbar__logo-img" />
+    </a>
+    <nav class="navbar__links">
+      <a href="index.html">Home</a>
+      <a href="index.html#how-it-works">How It Works</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+    <div class="navbar__cta">
+      <a href="index.html#contact" class="btn btn--primary">Talk to Counsellor</a>
+    </div>
+    <button class="navbar__toggle" id="menuToggle" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="navbar__mobile" id="mobileMenu">
+    <a href="index.html" onclick="closeMobileMenu()">Home</a>
+    <a href="index.html#how-it-works" onclick="closeMobileMenu()">How It Works</a>
+    <a href="index.html#faq" onclick="closeMobileMenu()">FAQ</a>
+    <a href="index.html#contact" onclick="closeMobileMenu()">Contact</a>
+  </div>
+</header>
+
+<!-- ═══════════════ PAGE HERO ═══════════════ -->
+<section class="page-hero">
+  <div class="container">
+    <h1>All Banking Programs</h1>
+    <p>Browse current openings and upcoming programs. Apply now — bank selection is open.</p>
+  </div>
+</section>
+
+<!-- ═══════════════ FILTER BAR ═══════════════ -->
+<div class="filter-bar">
+  <div class="container filter-bar__inner">
+    <div class="filter-bar__search">
+      <input type="text" id="searchInput" placeholder="🔍  Search by bank or role..." oninput="filterPrograms()" />
+    </div>
+    <div class="filter-btns" id="filterBtns">
+      <button class="filter-btn active" data-filter="all" onclick="setFilter(this, 'all')">All</button>
+      <button class="filter-btn" data-filter="open" onclick="setFilter(this, 'open')">Open Now</button>
+      <button class="filter-btn" data-filter="upcoming" onclick="setFilter(this, 'upcoming')">Upcoming</button>
+      <button class="filter-btn" data-filter="axis" onclick="setFilter(this, 'axis')">Axis Bank</button>
+      <button class="filter-btn" data-filter="hdfc" onclick="setFilter(this, 'hdfc')">HDFC Bank</button>
+      <button class="filter-btn" data-filter="icici" onclick="setFilter(this, 'icici')">ICICI Bank</button>
+      <button class="filter-btn" data-filter="kotak" onclick="setFilter(this, 'kotak')">Kotak</button>
+      <button class="filter-btn" data-filter="federal" onclick="setFilter(this, 'federal')">Federal Bank</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ PROGRAMS LIST ═══════════════ -->
+<section class="section-pad section-bg-gray">
+  <div class="container">
+    <div class="programs-grid" id="programsGrid">
+
+      <!-- Axis Bank PO -->
+      <div class="card" data-tags="axis open probationary officer">
+        <div class="card__head">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/1/1a/Axis_Bank_logo.svg" alt="Axis Bank" class="card__bank-logo" />
+          <span class="badge badge--green">Open</span>
+        </div>
+        <div class="card__body">
+          <h3 class="card__title">Axis Bank Probationary Officer Program</h3>
+          <ul class="card__info">
+            <li>💼 Probationary Officer</li>
+            <li>💰 4.5 – 5.5 LPA CTC</li>
+            <li>📍 Pan India</li>
+            <li>🕒 4 Months Training</li>
+            <li>🎓 Any Graduate (50%+)</li>
+            <li class="text-red">📅 Deadline: 15 Oct 2026</li>
+          </ul>
+          <div class="card__actions">
+            <button class="btn btn--primary btn--sm" onclick="openApply('Axis Bank Probationary Officer Program', 'Axis Bank')">Apply Now</button>
+            <button class="btn btn--outline btn--sm" onclick="openDetails('axis-po')">Details</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- HDFC Future Bankers -->
+      <div class="card" data-tags="hdfc open future bankers retail">
+        <div class="card__head">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/2/28/HDFC_Bank_Logo.svg" alt="HDFC Bank" class="card__bank-logo" />
+          <span class="badge badge--green">Open</span>
+        </div>
+        <div class="card__body">
+          <h3 class="card__title">HDFC Future Bankers Program</h3>
+          <ul class="card__info">
+            <li>💼 Relationship Manager</li>
+            <li>💰 5.0 LPA CTC</li>
+            <li>📍 Multiple Cities</li>
+            <li>🕒 6 Months Training</li>
+            <li>🎓 Any Graduate (50%+)</li>
+            <li class="text-red">📅 Deadline: 22 Oct 2026</li>
+          </ul>
+          <div class="card__actions">
+            <button class="btn btn--primary btn--sm" onclick="openApply('HDFC Future Bankers Program', 'HDFC Bank')">Apply Now</button>
+            <button class="btn btn--outline btn--sm" onclick="openDetails('hdfc-fb')">Details</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ICICI RM -->
+      <div class="card" data-tags="icici open relationship manager">
+        <div class="card__head">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/1/12/ICICI_Bank_Logo.svg" alt="ICICI Bank" class="card__bank-logo" />
+          <span class="badge badge--green">Open</span>
+        </div>
+        <div class="card__body">
+          <h3 class="card__title">ICICI Relationship Manager Trainee</h3>
+          <ul class="card__info">
+            <li>💼 Relationship Manager</li>
+            <li>💰 4.2 LPA CTC</li>
+            <li>📍 South India</li>
+            <li>🕒 3 Months Training</li>
+            <li>🎓 Any Graduate (50%+)</li>
+            <li class="text-red">📅 Deadline: 30 Oct 2026</li>
+          </ul>
+          <div class="card__actions">
+            <button class="btn btn--primary btn--sm" onclick="openApply('ICICI Relationship Manager Trainee', 'ICICI Bank')">Apply Now</button>
+            <button class="btn btn--outline btn--sm" onclick="openDetails('icici-rm')">Details</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- IDFC First -->
+      <div class="card" data-tags="idfc open sales retail banking">
+        <div class="card__head">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/c/cc/IDFC_First_Bank_logo.svg" alt="IDFC FIRST Bank" class="card__bank-logo" />
+          <span class="badge badge--green">Open</span>
+        </div>
+        <div class="card__body">
+          <h3 class="card__title">IDFC FIRST Bank Sales Officer Program</h3>
+          <ul class="card__info">
+            <li>💼 Sales Officer</li>
+            <li>💰 3.8 – 4.5 LPA CTC</li>
+            <li>📍 West & South India</li>
+            <li>🕒 3 Months Training</li>
+            <li>🎓 Any Graduate (50%+)</li>
+            <li class="text-red">📅 Deadline: 20 Oct 2026</li>
+          </ul>
+          <div class="card__actions">
+            <button class="btn btn--primary btn--sm" onclick="openApply('IDFC FIRST Bank Sales Officer Program', 'IDFC FIRST Bank')">Apply Now</button>
+            <button class="btn btn--outline btn--sm" onclick="openDetails('idfc-so')">Details</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kotak (Upcoming) -->
+      <div class="card" data-tags="kotak upcoming wealth management">
+        <div class="card__head">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/c/c3/Kotak_Mahindra_Bank_logo.svg" alt="Kotak Bank" class="card__bank-logo" />
+          <span class="badge badge--yellow">Expected: Aug 2026</span>
+        </div>
+        <div class="card__body">
+          <h3 class="card__title">Kotak Wealth Management Program</h3>
+          <ul class="card__info">
+            <li>💼 Wealth Manager</li>
+            <li>💰 6.0 – 8.0 LPA CTC</li>
+            <li>📍 Metro Cities</li>
+            <li>🕒 5 Months Training</li>
+            <li>🎓 Graduate / Post Graduate</li>
+          </ul>
+          <div class="card__actions">
+            <button class="btn btn--primary btn--sm" onclick="openPrebook('Kotak Wealth Management Program', 'Kotak Mahindra Bank')">Pre-Book</button>
+            <button class="btn btn--outline btn--sm" onclick="openNotify('Kotak Wealth Management Program')">🔔 Notify</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Federal Bank (Upcoming) -->
+      <div class="card" data-tags="federal upcoming priority banking">
+        <div class="card__head">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/8/87/Federal_Bank_Logo.svg" alt="Federal Bank" class="card__bank-logo" />
+          <span class="badge badge--yellow">Expected: Sep 2026</span>
+        </div>
+        <div class="card__body">
+          <h3 class="card__title">Federal Bank Priority Banking Program</h3>
+          <ul class="card__info">
+            <li>💼 Priority Banker</li>
+            <li>💰 4.8 – 6.0 LPA CTC</li>
+            <li>📍 South India</li>
+            <li>🕒 4 Months Training</li>
+            <li>🎓 Any Graduate (50%+)</li>
+          </ul>
+          <div class="card__actions">
+            <button class="btn btn--primary btn--sm" onclick="openPrebook('Federal Bank Priority Banking Program', 'Federal Bank')">Pre-Book</button>
+            <button class="btn btn--outline btn--sm" onclick="openNotify('Federal Bank Priority Banking Program')">🔔 Notify</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <div class="no-results" id="noResults">No programs match your search. <br><a href="#" onclick="resetFilters()" style="color:#2563eb;">Clear filters</a></div>
+  </div>
+</section>
+
+<!-- ═══════════════ FOOTER ═══════════════ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <div class="footer__logo-wrap">
+          <img src="https://manipalbfsi.com/wp-content/uploads/2024/09/cropped-MAB_UNEXT-header.png" alt="Manipal Academy of BFSI" class="footer__logo-img" />
+        </div>
+        <p>A UNext Learning entity. India's premier BFSI training institute.</p>
+      </div>
+      <div class="footer__col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="programs.html">All Programs</a></li>
+          <li><a href="index.html#how-it-works">How It Works</a></li>
+          <li><a href="index.html#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+          <li><a href="#">Refund Policy</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4>Contact Us</h4>
+        <ul class="footer__contact">
+          <li>📍 Manipal House, Old Airport Road, Bangalore – 560008</li>
+          <li><a href="tel:+918069195600">📞 +91 80691 95600</a></li>
+          <li><a href="mailto:info@manipalbfsi.com">✉ info@manipalbfsi.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p>© <span id="year"></span> Manipal Academy of BFSI. All rights reserved.</p>
+      <p>A UNext Learning Entity · Powered by Manipal Group</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══ FLOATING BUTTONS ═══════════════ -->
+<div class="float-group">
+  <a href="https://wa.me/918069195600" target="_blank" rel="noopener" class="btn-whatsapp" title="Chat on WhatsApp">💬</a>
+  <button class="btn-scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to top">↑</button>
+</div>
+
+<!-- Apply Modal -->
+<div class="modal-overlay" id="modal-apply">
+  <div class="modal">
+    <div class="modal__header">
+      <div>
+        <div class="modal__title" id="apply-title">Apply for Program</div>
+        <div class="modal__subtitle">Fill in your details — our team will contact you within 24 hours.</div>
+      </div>
+      <button class="modal__close" onclick="closeModal('modal-apply')">✕</button>
+    </div>
+    <div class="modal__body" id="apply-body">
+      <form class="form" id="apply-form" onsubmit="submitApply(event)">
+        <input type="hidden" id="apply-program" name="program" />
+        <div class="form-row">
+          <div class="form-group">
+            <label>Full Name <span>*</span></label>
+            <input class="form-input" type="text" id="apply-name" placeholder="Enter your full name" required />
+          </div>
+          <div class="form-group">
+            <label>Phone Number <span>*</span></label>
+            <input class="form-input" type="tel" id="apply-phone" placeholder="10-digit mobile number" maxlength="10" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email Address <span>*</span></label>
+          <input class="form-input" type="email" id="apply-email" placeholder="your@email.com" required />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Qualification <span>*</span></label>
+            <select class="form-input" id="apply-qual" required>
+              <option value="">Select Qualification</option>
+              <option>Graduate (Pursuing Final Year)</option>
+              <option>Graduate (Completed)</option>
+              <option>Post Graduate</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>State <span>*</span></label>
+            <select class="form-input" id="apply-state" required>
+              <option value="">Select State</option>
+              <option>Andhra Pradesh</option><option>Delhi</option><option>Goa</option>
+              <option>Gujarat</option><option>Karnataka</option><option>Kerala</option>
+              <option>Madhya Pradesh</option><option>Maharashtra</option><option>Punjab</option>
+              <option>Rajasthan</option><option>Tamil Nadu</option><option>Telangana</option>
+              <option>Uttar Pradesh</option><option>West Bengal</option><option>Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>City <span>*</span></label>
+          <input class="form-input" type="text" id="apply-city" placeholder="Your current city" required />
+        </div>
+        <div class="form-consent">
+          <input type="checkbox" id="apply-consent" required />
+          <label for="apply-consent">I agree to be contacted by Manipal Academy of BFSI via call, SMS, or WhatsApp.</label>
+        </div>
+        <button type="submit" class="btn btn--primary btn--full btn--lg">Submit Application</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Pre-Book Modal -->
+<div class="modal-overlay" id="modal-prebook">
+  <div class="modal">
+    <div class="modal__header">
+      <div>
+        <div class="modal__title" id="prebook-title">Pre-Book Your Seat</div>
+        <div class="modal__subtitle">Secure your spot before this program opens.</div>
+      </div>
+      <button class="modal__close" onclick="closeModal('modal-prebook')">✕</button>
+    </div>
+    <div class="modal__body" id="prebook-body">
+      <form class="form" id="prebook-form" onsubmit="submitPrebook(event)">
+        <input type="hidden" id="prebook-program" name="program" />
+        <div class="form-row">
+          <div class="form-group">
+            <label>Full Name <span>*</span></label>
+            <input class="form-input" type="text" id="prebook-name" placeholder="Full name" required />
+          </div>
+          <div class="form-group">
+            <label>Phone Number <span>*</span></label>
+            <input class="form-input" type="tel" id="prebook-phone" placeholder="10-digit number" maxlength="10" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email <span>*</span></label>
+          <input class="form-input" type="email" id="prebook-email" placeholder="your@email.com" required />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Qualification <span>*</span></label>
+            <select class="form-input" id="prebook-qual" required>
+              <option value="">Select</option>
+              <option>Graduate (Pursuing Final Year)</option>
+              <option>Graduate (Completed)</option>
+              <option>Post Graduate</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>State <span>*</span></label>
+            <select class="form-input" id="prebook-state" required>
+              <option value="">Select State</option>
+              <option>Andhra Pradesh</option><option>Delhi</option><option>Gujarat</option>
+              <option>Karnataka</option><option>Kerala</option><option>Maharashtra</option>
+              <option>Tamil Nadu</option><option>Telangana</option><option>Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Preferred Bank <span>*</span></label>
+            <select class="form-input" id="prebook-bank" required>
+              <option value="">Select Bank</option>
+              <option>Kotak Mahindra Bank</option><option>Federal Bank</option>
+              <option>Axis Bank</option><option>HDFC Bank</option><option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Expected Joining <span>*</span></label>
+            <select class="form-input" id="prebook-month" required>
+              <option value="">Select Month</option>
+              <option>August 2026</option><option>September 2026</option>
+              <option>October 2026</option><option>January 2027</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-consent">
+          <input type="checkbox" id="prebook-consent" required />
+          <label for="prebook-consent">I agree to be contacted by Manipal Academy of BFSI.</label>
+        </div>
+        <button type="submit" class="btn btn--primary btn--full btn--lg">Confirm Pre-Booking</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Notify Modal -->
+<div class="modal-overlay" id="modal-notify">
+  <div class="modal">
+    <div class="modal__header">
+      <div>
+        <div class="modal__title">🔔 Join the Waiting List</div>
+        <div class="modal__subtitle" id="notify-subtitle">We'll notify you the moment this opens.</div>
+      </div>
+      <button class="modal__close" onclick="closeModal('modal-notify')">✕</button>
+    </div>
+    <div class="modal__body" id="notify-body">
+      <form class="form" id="notify-form" onsubmit="submitNotify(event)">
+        <input type="hidden" id="notify-program" name="program" />
+        <div class="form-group">
+          <label>Full Name <span>*</span></label>
+          <input class="form-input" type="text" id="notify-name" placeholder="Enter your full name" required />
+        </div>
+        <div class="form-group">
+          <label>Phone Number <span>*</span></label>
+          <input class="form-input" type="tel" id="notify-phone" placeholder="10-digit mobile number" maxlength="10" required />
+        </div>
+        <div class="form-group">
+          <label>Email (optional)</label>
+          <input class="form-input" type="email" id="notify-email" placeholder="your@email.com" />
+        </div>
+        <div class="form-consent">
+          <input type="checkbox" id="notify-consent" required />
+          <label for="notify-consent">I consent to receive notifications via SMS and WhatsApp.</label>
+        </div>
+        <button type="submit" class="btn btn--primary btn--full btn--lg">Add Me to Waiting List</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Details Modal -->
+<div class="modal-overlay" id="modal-details">
+  <div class="modal modal--wide">
+    <div class="modal__header">
+      <div class="modal__title" id="details-modal-title">Program Details</div>
+      <button class="modal__close" onclick="closeModal('modal-details')">✕</button>
+    </div>
+    <div class="modal__body" id="details-modal-body"></div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
